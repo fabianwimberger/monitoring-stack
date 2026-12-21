@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.6.0] - 2026-12-21
+
+Brings the stack images up to date and lowers the Grafana healthcheck and dashboard scan frequency.
+
+### Fixes
+
+- Grafana's healthcheck runs every 15 seconds while starting and then every 60 seconds, and dashboard provisioning rescans every 300 seconds instead of every 30.
+
+### Dependencies
+
+- Prometheus 3.16.0 → 3.17.0.
+- Grafana 13.3.1 → 13.4.0.
+- Loki 3.7.10 → 3.7.11.
+- Grafana Alloy 1.22.0 → 1.23.0.
+- Uptime Kuma 2.5.12 → 2.5.13.
+
+### Documentation & Links
+
+- [README](https://github.com/fabianwimberger/monitoring-stack#readme)
+- [NOTICE](https://github.com/fabianwimberger/monitoring-stack/blob/main/NOTICE) records where the Traefik dashboard comes from.
+
 ## [v1.5.0] - 2026-11-28
 
 OpenWrt access points can send their logs straight into Loki, and hovering a dashboard line now shows that line alone.

@@ -23,10 +23,11 @@ services:
       - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:9090/-/healthy"]
-      interval: 15s
+      interval: 120s
+      start_interval: 5s
       timeout: 5s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     logging:
       driver: json-file
       options:
@@ -115,11 +116,7 @@ services:
       loki:
         condition: service_started
     healthcheck:
-      test: ["CMD", "bash", "-c", "echo > /dev/tcp/localhost/12345"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
+      disable: true
     logging:
       driver: json-file
       options:
